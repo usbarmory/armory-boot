@@ -9,7 +9,6 @@ require (
 	github.com/u-root/u-root v0.16.0
 	github.com/usbarmory/hid v0.0.0-20210318233634-85ced88a1ffe
 	github.com/usbarmory/tamago v1.27.5-0.20261130111634-f1621dbf62b8
-	golang.org/x/crypto v0.56.0
 )
 
 require (

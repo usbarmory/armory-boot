@@ -20,20 +20,11 @@ ENV TZ=Europe/Rome
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 
 # install tamago-go
-ENV TAMAGO_VERSION="1.26.1"
-ENV TAMAGO_CHECKSUM="09be4aecf0412d956defa10ba83b6bf3532f17304b1c4dd3ea38bbb92108f669"
+ENV TAMAGO_VERSION="1.27.4"
+ENV TAMAGO_CHECKSUM="224142377a00d86a46c669a0904a9f30b3853561471788398ebfc0c703ec3f8f"
 RUN wget -O tamago-go.tgz https://github.com/usbarmory/tamago-go/releases/download/tamago-go${TAMAGO_VERSION}/tamago-go${TAMAGO_VERSION}.linux-amd64.tar.gz
 RUN echo "${TAMAGO_CHECKSUM} tamago-go.tgz" | sha256sum --strict --check -
 RUN tar -C / -xzf tamago-go.tgz && rm tamago-go.tgz
-
-# install minisign
-ENV MINISIGN_VERSION="0.10"
-ENV MINISIGN_CHECKSUM="9fe40c2bd899a91f6b62a6ff3d469ece670f155307df50c2482ddd31337ab6da"
-RUN wget -O minisign.tgz https://github.com/jedisct1/minisign/archive/refs/tags/${MINISIGN_VERSION}.tar.gz
-RUN echo "${MINISIGN_CHECKSUM} minisign.tgz" | sha256sum --strict --check -
-RUN tar -xzf minisign.tgz
-RUN cd minisign-${MINISIGN_VERSION}; mkdir build; cd build; cmake ..; make; make install
-RUN rm -r minisign*
 
 # install habtool
 ENV HABTOOL_VERSION="v2025.05.28"

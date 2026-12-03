@@ -3,6 +3,8 @@
 // Use of this source code is governed by the license
 // that can be found in the LICENSE file.
 
+//go:build tamago
+
 // Package config provides parsing for the armory-boot configuration file
 // format.
 package config

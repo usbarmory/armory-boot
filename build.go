@@ -16,7 +16,7 @@ var (
 	Start string
 
 	// Configuration file
-	ConfigPath string
+	ConfigPath    string
 	SignaturePath string
 
 	// Authentication key

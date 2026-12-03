@@ -164,42 +164,31 @@ On secure booted systems the `imx_signed` target should be used instead with the
 [`HAB_KEYS`](https://github.com/usbarmory/usbarmory/wiki/Secure-boot-(Mk-II)) set.
 
 Additionally, to maintain the chain of trust, the `PUBLIC_KEY` environment
-variable must be set with either a [signify](https://man.openbsd.org/signify)
-or [minisign](https://jedisct1.github.io/minisign/) public key to enable
-configuration file signature verification.
+variable must be set with the path to an ML-DSA public key, generated with
+`armory-boot-sign` or in a compatible manner, to enable configuration file
+signature verification.
 
-Example key generation (signify):
+Example key generation:
 
-```
-signify -G -p armory-boot.pub -s armory-boot.sec
-```
-
-Example key generation (minisign):
-
-```
-minisign -G -p armory-boot.pub -s armory-boot.sec
+```sh
+make armory-boot-sign
+./armory-boot-sign -G -p armory-boot.pub -s armory-boot.sec
 ```
 
 Compilation with embedded key:
 
-```
-make imx_signed BOOT=uSD START=5242880 CONFIG_PATH=/boot/armory-boot.conf SIGNATURE_PATH=/boot/armory-boot.conf.sig PUBLIC_KEY=<last line of armory-boot.pub> HAB_KEYS=<path>
+```sh
+make imx_signed BOOT=uSD START=5242880 CONFIG_PATH=/boot/armory-boot.conf SIGNATURE_PATH=/boot/armory-boot.conf.sig PUBLIC_KEY=armory-boot.pub HAB_KEYS=<path>
 ```
 
 When `armory-boot` is compiled with the `PUBLIC_KEY` variable, a signature for
 the configuration file must be created in file specified by `SIGNATURE_PATH` using
 with the corresponding secret key.
 
-Example signature generation (signify):
+Example signature generation:
 
-```
-signify -S -s armory-boot.sec -m armory-boot.conf -x armory-boot.conf.sig
-```
-
-Example signature generation (minisign):
-
-```
-minisign -S -s armory-boot.sec -m armory-boot.conf -x armory-boot.conf.sig
+```sh
+./armory-boot-sign -S -m armory-boot.conf -x armory-boot.conf.sig -s armory-boot.sec
 ```
 
 Boot Transparency
