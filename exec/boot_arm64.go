@@ -36,3 +36,7 @@ func boot(kernel uint, params uint, cleanup func(), _ *dma.Region) (err error) {
 
 	return errors.New("exec failure")
 }
+
+func boot_efi(kernel uint, handle uint, table uint, cleanup func()) (err error) {
+	return errors.New("unimplemented")
+}

@@ -53,3 +53,7 @@ func boot(kernel uint, params uint, cleanup func(), region *dma.Region) (err err
 
 	return errors.New("supervisor failure")
 }
+
+func boot_efi(kernel uint, handle uint, table uint, cleanup func()) (err error) {
+	return errors.New("unimplemented")
+}
